@@ -16,7 +16,7 @@ Follow [plan/MONITORING_API_REFERENCE.md](../../plan/MONITORING_API_REFERENCE.md
 5. Add unit tests per `CONVENTIONS.md` (xUnit v3, built-in asserts; `QueuedHttpMessageHandler` and JSON fixtures for HTTP; NSubstitute only when mocks are needed).
 6. Update `samples/MonitorConsole` when the new operation should appear in live smoke.
 7. Update `docs/` and `README.md`; update `docs/api-coverage.md`.
-8. Run Release build, format, and test gates from [AGENTS.md](../../AGENTS.md).
+8. Run Release build, format, em-dash, and test gates from [AGENTS.md](../../AGENTS.md) (`verify-no-em-dash.sh` when docs or comments change).
 
 ## Guardrails
 

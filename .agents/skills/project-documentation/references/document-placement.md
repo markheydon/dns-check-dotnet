@@ -56,5 +56,5 @@ When the shipped artifact is a **NuGet package** with a separate consumer site:
 
 - Pack **`src/[Package]/README.md`** for nuget.org (install, minimal DI sample).
 - Put tutorials and reference in **`docs/`** (GitHub Pages).
-- Put endpoint mapping in **`plan/API_HTTP_REFERENCE.md`** (maintainer; not the consumer site unless you publish it).
-- Use skill **`extend-api-client`** when adding operations so code, tests, plan map, and `docs/api-coverage.md` stay aligned.
+- Put endpoint mapping in **`plan/MONITORING_API_REFERENCE.md`** (maintainer; not published to Pages by default).
+- Use skill **`implement-v1-api`** when adding operations so code, tests, plan map, and `docs/api-coverage.md` stay aligned.

@@ -11,3 +11,4 @@ Before considering documentation complete, verify the following:
 - The destination file is appropriate for the content.
 - Links point to the right local files or external references.
 - ADR-specific work has not been mixed into general documentation. Use the dedicated ADR skill for that.
+- Prose and comments in product scope use spaced ASCII hyphen ` - ` for breaks, not the em dash (U+2014); see `CONVENTIONS.md` (Documentation).

@@ -58,7 +58,7 @@ dotnet test DnsCheck.slnx --no-build --configuration Release
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). By participating, you agree to [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, Dev Container and Codespaces, formatting checks, and pull request expectations. By participating, you agree to [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Support and security
 

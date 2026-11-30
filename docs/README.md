@@ -1,6 +1,6 @@
 # DnsCheck.Client documentation
 
-Unofficial .NET client for the [DNS Check monitoring API](https://www.dnscheck.co/api). These pages cover installation, authentication, and the SDK operations mapped to the upstream v1 GET API.
+Unofficial .NET client for the [DNS Check monitoring API](https://www.dnscheck.co/api). These pages are for **library adopters** (install, register the client, call monitoring operations). They cover installation, authentication, and the SDK operations mapped to the upstream v1 GET API. Contributor setup, conventions, and agent skills live in the repository root (`CONTRIBUTING.md`, `CONVENTIONS.md`, `AGENTS.md`).
 
 **New here?** Start with [Getting started](getting-started.md) (DI registration, exceptions, and .NET 10+ file-based apps).
 

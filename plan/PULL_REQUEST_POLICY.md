@@ -27,7 +27,7 @@ Do not use Conventional Commits prefixes (`feat:`, `fix:`) or raw label names in
 
 ## Body
 
-Complete [`.github/pull_request_template.md`](../.github/PULL_REQUEST_TEMPLATE.md). Use `Closes #N` when merging should close the issue.
+Complete [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md). Use `Closes #N` when merging should close the issue.
 
 ---
 
