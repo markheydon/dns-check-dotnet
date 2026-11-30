@@ -14,7 +14,7 @@ This project provides an unofficial .NET SDK for the [DNS Check monitoring API](
 Requirements:
 
 - .NET 8.0 SDK (`net8.0` target).
-- .NET 10.0 SDK (primary for samples). `global.json` pins `10.0.300` with `rollForward: latestPatch` within the 10.0.300 feature band.
+- .NET 10.0 SDK (primary for samples). `global.json` pins `10.0.400` with `rollForward: latestPatch` within the 10.0.400 feature band.
 
 ```bash
 dotnet clean DnsCheck.slnx && \
@@ -23,11 +23,22 @@ dotnet build DnsCheck.slnx --no-restore --configuration Release -warnaserror && 
 dotnet test DnsCheck.slnx --no-build --configuration Release
 ```
 
-Verify formatting:
+Verify formatting and em-dash policy:
 
 ```bash
+bash scripts/verify-no-em-dash.sh
 dotnet format DnsCheck.slnx --verify-no-changes
 ```
+
+## Dev Container
+
+Open the repository in **GitHub Codespaces** or the **Dev Container** (`.devcontainer/devcontainer.json`).
+
+The configuration uses the **.NET 10** devcontainer image for the base tooling, plus the **dotnet** devcontainer feature with `additionalVersions: 8.0`. Both SDKs are required: the library targets **net8.0** and **net10.0**, and `dotnet test` must build and run tests for each target framework. The image alone would not satisfy the **net8.0** target without the feature.
+
+On create, the container installs HTTPS dev certificates and agent-oriented CLI features (`dev-agent-tools`, `cursor-cli`, GitHub CLI). Host requirements are modest (**2 GiB** RAM minimum in `hostRequirements`). Run restore, build, and test using the commands in **Development Setup** when you need them; nothing runs automatically on container start except dev-cert trust.
+
+For HTTPS from a Dev Container on WSL with a Windows browser, export the public cert with `bash scripts/export-dev-cert-for-windows-host.sh` and follow the printed Windows import steps (output under `.local/`, gitignored).
 
 CI exercises the live public example group on every build via the file-based sample:
 

@@ -27,13 +27,13 @@ Pre-1.0 alpha packages used the `0.1.0-alpha.n` tag format. Do not reuse those v
 
 Patch releases keep the same public monitoring API surface. Notable changes:
 
-- **1.0.2** — REST JSON deserialisation uses System.Text.Json source generation so trimmed and file-based apps work without `JsonSerializerIsReflectionEnabledByDefault`.
+- **1.0.2** - REST JSON deserialisation uses System.Text.Json source generation so trimmed and file-based apps work without `JsonSerializerIsReflectionEnabledByDefault`.
 
 ---
 
 ## 1.0.0 criteria (met)
 
-1. [In Scope — v1.0](SCOPE.md) implemented with unit test coverage (recorded fixtures).
+1. [In Scope - v1.0](SCOPE.md) implemented with unit test coverage (recorded fixtures).
 2. Goals G1–G5 in [GOALS.md](GOALS.md) met for monitoring GET operations.
 3. SDK used in at least one real workflow owned by the author.
 4. No known breaking changes planned immediately.

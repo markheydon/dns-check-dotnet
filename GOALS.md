@@ -2,7 +2,7 @@
 
 **Project:** DnsCheck.Client
 **Owner:** Mark Heydon
-**Last updated:** 7 November 2026
+**Last updated:** 30 November 2026
 
 ---
 
@@ -27,7 +27,8 @@ This project is a strongly typed, unofficial client in the same spirit as [freea
 ## Success Looks Like
 
 - Used in at least one automation or monitoring workflow owned by the author.
-- Package published to NuGet with concise consumer documentation.
+- Package published to NuGet with concise consumer documentation for **library adopters** (install, DI, monitoring calls; source in `docs/` and GitHub Pages).
+- Contributor and agent guidance stays in repository governance files (`CONTRIBUTING.md`, `CONVENTIONS.md`, `AGENTS.md`, `plan/`), not on the published consumer site.
 - CI green on `main`; release workflow publishes on version tags.
 
 ---
@@ -54,6 +55,7 @@ This project is a strongly typed, unofficial client in the same spirit as [freea
 
 | Date | Change | Reason |
 |---|---|---|
+| 30 November 2026 | Clarify published docs audience (library adopters) | Documentation refresh |
 | 7 November 2026 | Governance metadata refresh; consumer exception guidance | Goals review follow-up |
 | 2 October 2026 | Stable 1.0.0 shipped | Monitoring GET API complete |
 | 2 October 2026 | Initial draft | Repository scaffold |

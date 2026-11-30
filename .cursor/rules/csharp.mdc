@@ -1,22 +1,36 @@
 ---
-description: C# and SDK coding conventions for this repository
-globs: "**/*.cs"
+description: C# production code conventions and skill routing for src/ and samples/
+globs: "src/**/*.cs,samples/**/*.cs"
 alwaysApply: false
 ---
 
 # C# Conventions
 
-Follow `CONVENTIONS.md` and `AGENTS.md` for architecture and naming.
+Follow `CONVENTIONS.md` and `AGENTS.md`. Plugin skills load from [`.cursor/settings.json`](../settings.json); read each skill's `SKILL.md` when triggered below. Repository guidance wins over portable plugin defaults (see **Skills → Precedence** in `AGENTS.md`).
 
-- Use async/await for all I/O; accept and propagate `CancellationToken`.
+- Use async/await for I/O; propagate `CancellationToken`.
 - Do not use `.Result`, `.Wait()`, or sync-over-async.
-- Add XML documentation to all public API members.
-- Use `JsonPropertyName` on every serialised/deserialised property in API models.
-- Prefer property-based `record` types for immutable API DTOs; use `class` for exceptions and services.
-- Register `DnsCheckClient` via `AddDnsCheckClient` / `AddHttpClient<DnsCheckClient>()`; do not construct `HttpClient` inside the library.
-- Libraries configure via extension methods and plain options types — not `IOptions<T>` on the public API (`IOptions<T>` is for hosted apps consuming the library).
-- Test classes: `[ClassName]Tests`. Test methods: `Method_State_Expected`.
+- Add XML documentation to public API members.
+- Prefer property-based `record` types for immutable DTOs; use `class` for services and exceptions.
+- `JsonPropertyName` on serialised model properties.
+- Register `DnsCheckClient` via `AddDnsCheckClient`; do not `new HttpClient()` inside the library.
+- Libraries configure via extension methods and plain options types - not `IOptions<T>` on the public API.
 - GET-only v1 monitoring surface per ADR-0001; do not add write or undocumented DNS Check APIs.
-- Fail-fast client checks only for official, local API contract constraints documented by DNS Check.
+- Fail-fast client checks only for official, documented DNS Check constraints (see **Architecture** in `AGENTS.md`).
 - Do not add NuGet packages or change architecture without an ADR and explicit instruction.
-- Do not log API keys or JWTs.
+- Do not log secrets, API keys, or tokens.
+
+## Skills
+
+| When | Skill |
+| --- | --- |
+| Adding monitoring API operations (models, services, tests) | `implement-v1-api` (`.agents/skills/`) |
+| Non-trivial implementation, refactors, build changes | `implementation-guardrails` (`.agents/skills/`) |
+| Behaviour-preserving refactor | `csharp-refactoring` (`dotnet` plugin); public or shipped API → `dotnet-breaking-changes` |
+| Build failures, targets, binlogs | `msbuild` (`dotnet` plugin); not routine feature work |
+| Package or API evidence (versions, behaviour) | `dotnet-inspect` (`.agents/skills/`) |
+| Unclear which plugin skill owns the task | `csharp-expert` (`dotnet` plugin), then obey `AGENTS.md` precedence before invoking a downstream skill |
+| Central package versions in `Directory.Packages.props` (user approved) | `convert-to-cpm` (`dotnet-nuget` plugin) |
+| Pre-merge branch review | `code-review` (`.agents/skills/`), not `implementation-guardrails` |
+
+**Scoped rules:** Tests → [testing.mdc](testing.mdc).

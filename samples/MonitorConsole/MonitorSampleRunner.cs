@@ -16,7 +16,7 @@ internal static class MonitorSampleRunner
             async ct =>
             {
                 DnsRecordGroup group = await context.Client.Groups.GetAsync(context.GroupUuid, ct);
-                Console.WriteLine($"  Retrieved group '{group.Name}' — monitoring status {group.Status}");
+                Console.WriteLine($"  Retrieved group '{group.Name}' - monitoring status {group.Status}");
             },
             cancellationToken);
 
@@ -46,7 +46,7 @@ internal static class MonitorSampleRunner
                     context.GroupUuid,
                     context.LastRecordId.Value,
                     ct);
-                Console.WriteLine($"  Retrieved record id {record.Id} — monitoring status {record.Status}");
+                Console.WriteLine($"  Retrieved record id {record.Id} - monitoring status {record.Status}");
             },
             cancellationToken);
 
@@ -188,7 +188,7 @@ internal static class MonitorSampleRunner
         Console.WriteLine($"  {groups.Count} group(s):");
         foreach (DnsRecordGroup group in groups.Take(10))
         {
-            Console.WriteLine($"  - {group.Name} ({group.Uuid}) — {group.Status}");
+            Console.WriteLine($"  - {group.Name} ({group.Uuid}) - {group.Status}");
         }
 
         if (groups.Count > 10)

@@ -16,6 +16,7 @@ Describe what changed and why.
 - [ ] I reviewed related docs and updated them where needed
 - [ ] I kept changes scoped and avoided unrelated edits
 - [ ] I preserved label strategy alignment with [plan/LABEL_STRATEGY.md](plan/LABEL_STRATEGY.md)
+- [ ] `bash scripts/verify-no-em-dash.sh` passes (when product-scope markdown or comments changed)
 - [ ] `dotnet format DnsCheck.slnx --verify-no-changes` passes (or I ran `dotnet format` and committed the result)
 - [ ] `dotnet clean` → `restore` → `build -warnaserror` → `test --no-build` passes for `DnsCheck.slnx` (Release)
 - [ ] I did not commit API keys or live account identifiers

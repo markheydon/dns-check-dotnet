@@ -4,7 +4,7 @@ Live DNS Check calls in CI fall into two paths in [`.github/workflows/ci.yml`](.
 
 | Job / step | Sample | API key | What it exercises |
 |------------|--------|---------|-------------------|
-| **Build & Test** — file-based app smoke | `samples/FileBasedProducts/GetExampleGroup.cs` | No | Public example group `Groups.GetAsync` (every PR and `main` push) |
+| **Build & Test** - file-based app smoke | `samples/FileBasedProducts/GetExampleGroup.cs` | No | Public example group `Groups.GetAsync` (every PR and `main` push) |
 | **Console Sample Smoke** (optional) | `samples/MonitorConsole` `--run-all` | `DNSCHECK_API_KEY` secret | Account-wide list operations when the secret is configured |
 
 Default CI (`verify`, `build-and-test`) uses mocked HTTP in unit tests. The file-based step is an additional live check that source-generated JSON deserialisation works against the real API without reflection defaults.
