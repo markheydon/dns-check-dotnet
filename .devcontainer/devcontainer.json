@@ -19,7 +19,7 @@
   ],
   "hostRequirements": {
     "cpus": 2,
-    "memory": "8gb",
+    "memory": "2gb",
     "storage": "16gb"
   },
   "onCreateCommand": "bash .devcontainer/setup-dotnet-dev-cert.sh && sudo apt-get update && sudo apt-get install -y libnss3-tools",

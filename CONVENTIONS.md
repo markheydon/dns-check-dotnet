@@ -106,7 +106,7 @@ CI runs `samples/FileBasedProducts/GetExampleGroup.cs` against the live public e
 ## Documentation
 
 - UK English in comments and docs.
-- Do not use the em dash (Unicode U+2014) in user-facing text, code comments, or documentation in product scope (`src/`, `tests/`, `samples/`, `docs/`, `adr/`, `plan/`, and related root markdown). Use spaced ASCII hyphen ` - ` for prose breaks; use a single `-` for empty or missing UI values (for example table placeholders). Run [`scripts/verify-no-em-dash.sh`](scripts/verify-no-em-dash.sh) before large doc edits. To drop the CI check, delete [`.github/workflows/no-em-dash.yml`](.github/workflows/no-em-dash.yml).
+- Do not use the em dash (Unicode U+2014) in user-facing text, code comments, or documentation in product scope: `src/`, `tests/`, `samples/`, `docs/`, `adr/`, `plan/`, `.agents/`, `.cursor/`, `.github/`, and root markdown including `AGENTS.md`, `CONVENTIONS.md`, `CONTRIBUTING.md`, `README.md`, `SCOPE.md`, `VERSIONING.md`, and `GOALS.md`. Use spaced ASCII hyphen ` - ` for prose breaks; use a single `-` for empty or missing UI values (for example table placeholders). Run [`scripts/verify-no-em-dash.sh`](scripts/verify-no-em-dash.sh) before large doc edits; it matches this scope. To drop the CI check, delete [`.github/workflows/no-em-dash.yml`](.github/workflows/no-em-dash.yml).
 - Update `docs/api-coverage.md` when adding SDK operations.
 - When consumer quick-start or trimming/file-based behaviour changes, update `docs/getting-started.md`, `samples/README.md`, and `samples/FileBasedProducts` as needed.
 - **`plan/MONITORING_API_REFERENCE.md`**: maintainer endpoint map (not published to Pages by default).

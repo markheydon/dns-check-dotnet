@@ -24,13 +24,13 @@ rg_args=(
   samples
 )
 
-for dir in docs adr specs plan .github; do
+for dir in docs adr specs plan .github .agents .cursor; do
   if [[ -d "$dir" ]]; then
     rg_args+=("$dir")
   fi
 done
 
-for md in AGENTS.md CONVENTIONS.md README.md SCOPE.md VERSIONING.md GOALS.md; do
+for md in AGENTS.md CONVENTIONS.md CONTRIBUTING.md README.md SCOPE.md VERSIONING.md GOALS.md; do
   if [[ -f "$md" ]]; then
     rg_args+=("$md")
   fi

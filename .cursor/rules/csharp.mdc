@@ -16,6 +16,7 @@ Follow `CONVENTIONS.md` and `AGENTS.md`. Plugin skills load from [`.cursor/setti
 - Register `DnsCheckClient` via `AddDnsCheckClient`; do not `new HttpClient()` inside the library.
 - Libraries configure via extension methods and plain options types - not `IOptions<T>` on the public API.
 - GET-only v1 monitoring surface per ADR-0001; do not add write or undocumented DNS Check APIs.
+- Fail-fast client checks only for official, documented DNS Check constraints (see **Architecture** in `AGENTS.md`).
 - Do not add NuGet packages or change architecture without an ADR and explicit instruction.
 - Do not log secrets, API keys, or tokens.
 

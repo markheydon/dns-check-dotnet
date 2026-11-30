@@ -32,7 +32,11 @@ dotnet format DnsCheck.slnx --verify-no-changes
 
 ## Dev Container
 
-Open the repository in **GitHub Codespaces** or the **Dev Container** (`.devcontainer/devcontainer.json`). The image targets .NET 10 with agent-oriented CLI defaults; HTTPS dev certificates are set up on create.
+Open the repository in **GitHub Codespaces** or the **Dev Container** (`.devcontainer/devcontainer.json`).
+
+The configuration uses the **.NET 10** devcontainer image for the base tooling, plus the **dotnet** devcontainer feature with `additionalVersions: 8.0`. Both SDKs are required: the library targets **net8.0** and **net10.0**, and `dotnet test` must build and run tests for each target framework. The image alone would not satisfy the **net8.0** target without the feature.
+
+On create, the container installs HTTPS dev certificates and agent-oriented CLI features (`dev-agent-tools`, `cursor-cli`, GitHub CLI). Host requirements are modest (**2 GiB** RAM minimum in `hostRequirements`). Run restore, build, and test using the commands in **Development Setup** when you need them; nothing runs automatically on container start except dev-cert trust.
 
 For HTTPS from a Dev Container on WSL with a Windows browser, export the public cert with `bash scripts/export-dev-cert-for-windows-host.sh` and follow the printed Windows import steps (output under `.local/`, gitignored).
 
