@@ -1,6 +1,6 @@
 ---
 name: implement-v1-api
-description: Extend the DNS Check monitoring API in DnsCheck.Client — models, RestClient, services, tests, MonitorConsole sample, and docs. Use when adding new documented monitoring GET operations or changing the v1 HTTP layer.
+description: Extend the DNS Check monitoring API in DnsCheck.Client - models, RestClient, services, tests, MonitorConsole sample, and docs. Use when adding new documented monitoring GET operations or changing the v1 HTTP layer.
 ---
 
 # Extend DNS Check monitoring API

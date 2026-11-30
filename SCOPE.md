@@ -5,7 +5,7 @@
 
 ---
 
-## In Scope — v1.0
+## In Scope - v1.0
 
 - Authenticated HTTP client using a DNS Check **API key** (`api_key` query parameter) against `https://www.dnscheck.co/api/v1/`.
 - Configurable base URL (default production host).
@@ -24,7 +24,7 @@
 
 Do not implement without an explicit scope change.
 
-- Write APIs (create/update/delete monitors) — not documented on [dnscheck.co/api](https://www.dnscheck.co/api).
+- Write APIs (create/update/delete monitors) - not documented on [dnscheck.co/api](https://www.dnscheck.co/api).
 - Enterprise webhooks.
 - Blazor or other UI samples.
 - Pagination (API returns full collections per call).

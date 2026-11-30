@@ -18,7 +18,7 @@ Official docs:
 | List all groups | `GET groups/all?api_key=` | `Groups.ListAllAsync(CancellationToken)` |
 | Get one record | `GET groups/{uuid}/{id}?api_key=` | `DnsRecords.GetAsync(string groupUuid, int recordId, CancellationToken)` |
 | List records in group | `GET groups/{uuid}/all?api_key=` | `DnsRecords.ListInGroupAsync(string groupUuid, CancellationToken)` |
-| List all records (account) | `GET groups/all` + `GET groups/{uuid}/all` per group | `DnsRecords.ListAllAsync(CancellationToken)` — `GET groups/all/all` returns 401 on typical keys |
+| List all records (account) | `GET groups/all` + `GET groups/{uuid}/all` per group | `DnsRecords.ListAllAsync(CancellationToken)` - `GET groups/all/all` returns 401 on typical keys |
 
 Path constants: `DnsCheckGroups.All`, `DnsCheckRecords.All` (list paths; single record get uses `int` record id).
 
@@ -58,11 +58,11 @@ Wrapper types: `GroupResponse`, `GroupsListResponse`, `DnsRecordResponse`, `DnsR
 - Base: `https://www.dnscheck.co/api/v1/`
 - Build absolute request URIs with `RestClient.BuildRequestUri` (uses resolved base, not `HttpClient.BaseAddress`)
 - Append `api_key` via `RestQuery` when key is non-null
-- Validate `groupUuid` (and similar path segments) before building paths: GUID format, no `?`, `#`, or `/` — use `ApiPathValidation.ValidateGroupUuid` (throws `DnsCheckRequestException`)
+- Validate `groupUuid` (and similar path segments) before building paths: GUID format, no `?`, `#`, or `/` - use `ApiPathValidation.ValidateGroupUuid` (throws `DnsCheckRequestException`)
 - Do not pass `api_key` in caller-supplied query parameters; `RestClient` rejects duplicates
 - Fail-fast positive integer `recordId` on `DnsRecords.GetAsync` (see `DnsRecordService`)
 - Relative paths passed to `RestClient.BuildRequestUri` must pass `ApiPathValidation.ValidateRelativePath` (no `..`, `%`, `?`, `#`, leading `/`, or absolute URI schemes)
-- `GetAsync<T>(relativePath, cancellationToken)` — deserialize with `DnsCheckJsonSerializerOptions` (`TypeInfoResolver` combines `DnsCheckJsonContext` source generation with a default resolver for error bodies and fallback)
+- `GetAsync<T>(relativePath, cancellationToken)` - deserialize with `DnsCheckJsonSerializerOptions` (`TypeInfoResolver` combines `DnsCheckJsonContext` source generation with a default resolver for error bodies and fallback)
 - Map 401/404 (and other errors) to `DnsCheckApiException` with body text
 - Do not mutate injected `HttpClient.DefaultRequestHeaders`
 - No pagination or retry in v1

@@ -24,7 +24,7 @@ CTX-003: Consumers include hosted applications (DI), console samples, and unit t
 
 DEC-001: **`DnsCheckClient` is a typed HTTP client** registered via `AddDnsCheckClient(IServiceCollection, Action<DnsCheckClientOptions>?)`, which calls `AddHttpClient<DnsCheckClient>()` and configures base address from `DnsCheckClientOptions`.
 
-DEC-002: **`DnsCheckClientOptions`** is a plain options type (API key, optional base address) configured in the extension callback — not `IOptions<T>` on the library public surface.
+DEC-002: **`DnsCheckClientOptions`** is a plain options type (API key, optional base address) configured in the extension callback - not `IOptions<T>` on the library public surface.
 
 DEC-003: **Public construction** is `DnsCheckClient(HttpClient httpClient, string? apiKey = null)` for tests and advanced scenarios (caller owns `HttpClient` lifetime). Dependency injection activates the same constructor via `AddTypedClient`, supplying `DnsCheckClientOptions.ApiKey` from the registered options instance.
 
@@ -37,7 +37,7 @@ DEC-005: **Resilience** (retries, timeouts, circuit breaking) is configured by t
 ### Positive
 
 - **POS-001**: Aligns with `IHttpClientFactory` and typed-client patterns for production apps.
-- **POS-002**: Clear lifetime semantics — no double-dispose of shared `HttpClient` instances.
+- **POS-002**: Clear lifetime semantics - no double-dispose of shared `HttpClient` instances.
 - **POS-003**: Extension point for consumers to add Polly / `Microsoft.Extensions.Http.Resilience` handlers.
 
 ### Negative
@@ -60,5 +60,5 @@ DEC-005: **Resilience** (retries, timeouts, circuit breaking) is configured by t
 
 ## References
 
-- [CONVENTIONS.md](../CONVENTIONS.md) — C# patterns and testing standards
-- [plan/MONITORING_API_REFERENCE.md](../plan/MONITORING_API_REFERENCE.md) — HTTP invariants (`RestClient`, no header mutation)
+- [CONVENTIONS.md](../CONVENTIONS.md) - C# patterns and testing standards
+- [plan/MONITORING_API_REFERENCE.md](../plan/MONITORING_API_REFERENCE.md) - HTTP invariants (`RestClient`, no header mutation)

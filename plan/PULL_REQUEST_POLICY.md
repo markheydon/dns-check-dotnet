@@ -1,4 +1,4 @@
-# Pull request policy — DnsCheck.Client
+# Pull request policy - DnsCheck.Client
 
 Canonical taxonomy: [`solo-dev-board/plan/LABEL_STRATEGY.md`](https://github.com/markheydon/solo-dev-board/blob/main/plan/LABEL_STRATEGY.md). This repo uses the same `type/*`, `status/*`, and `priority/*` labels documented in [LABEL_STRATEGY.md](LABEL_STRATEGY.md).
 
@@ -62,4 +62,5 @@ Dependabot PRs: `type/chore`, `priority/medium`, `status/todo` (see [dependabot.
 2. Title matches policy.
 3. Template completed.
 4. Labels applied (`type/*`, `priority/*`, `status/in-review`).
-5. `dotnet format` / build / test pass for `DnsCheck.slnx` (Release).
+5. `bash scripts/verify-no-em-dash.sh` passes.
+6. `dotnet format` / build / test pass for `DnsCheck.slnx` (Release).

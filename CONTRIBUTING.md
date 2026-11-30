@@ -23,11 +23,18 @@ dotnet build DnsCheck.slnx --no-restore --configuration Release -warnaserror && 
 dotnet test DnsCheck.slnx --no-build --configuration Release
 ```
 
-Verify formatting:
+Verify formatting and em-dash policy:
 
 ```bash
+bash scripts/verify-no-em-dash.sh
 dotnet format DnsCheck.slnx --verify-no-changes
 ```
+
+## Dev Container
+
+Open the repository in **GitHub Codespaces** or the **Dev Container** (`.devcontainer/devcontainer.json`). The image targets .NET 10 with agent-oriented CLI defaults; HTTPS dev certificates are set up on create.
+
+For HTTPS from a Dev Container on WSL with a Windows browser, export the public cert with `bash scripts/export-dev-cert-for-windows-host.sh` and follow the printed Windows import steps (output under `.local/`, gitignored).
 
 CI exercises the live public example group on every build via the file-based sample:
 

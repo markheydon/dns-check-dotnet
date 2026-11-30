@@ -47,7 +47,7 @@ internal sealed class ConsoleRunOptions
 
     internal static void WriteHelp()
     {
-        Console.WriteLine("DnsCheck.MonitorConsole — live API smoke checks for DnsCheck.Client");
+        Console.WriteLine("DnsCheck.MonitorConsole - live API smoke checks for DnsCheck.Client");
         Console.WriteLine();
         Console.WriteLine("Usage:");
         Console.WriteLine("  dotnet run --project samples/MonitorConsole [options]");

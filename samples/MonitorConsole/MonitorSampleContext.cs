@@ -75,7 +75,7 @@ internal sealed class MonitorSampleContext : IDisposable
         Console.WriteLine();
         Console.WriteLine(
             "Monitoring status Pass/Fail/Unknown is live data from DNS Check. "
-            + "The public example group is documented to include failing checks on purpose — that is not an SDK error.");
+            + "The public example group is documented to include failing checks on purpose - that is not an SDK error.");
         Console.WriteLine();
     }
 

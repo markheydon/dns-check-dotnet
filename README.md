@@ -5,9 +5,9 @@ Unofficial .NET client for the [DNS Check monitoring API](https://www.dnscheck.c
 [![CI](https://github.com/markheydon/dns-check-dotnet/actions/workflows/ci.yml/badge.svg)](https://github.com/markheydon/dns-check-dotnet/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/DnsCheck.Client.svg)](https://www.nuget.org/packages/DnsCheck.Client/)
 
-> **Stable 1.x** (current: [1.0.2](https://www.nuget.org/packages/DnsCheck.Client/1.0.2)). All documented v1 monitoring GET operations are implemented. Public API changes follow SemVer — see [VERSIONING.md](VERSIONING.md).
+> **Stable 1.x** (current: [1.0.2](https://www.nuget.org/packages/DnsCheck.Client/1.0.2)). All documented v1 monitoring GET operations are implemented. Public API changes follow SemVer - see [VERSIONING.md](VERSIONING.md).
 
-**Documentation:** [markheydon.me.uk/dns-check-dotnet](https://markheydon.me.uk/dns-check-dotnet/) — source in [`docs/`](docs/README.md).
+**Documentation:** [markheydon.me.uk/dns-check-dotnet](https://markheydon.me.uk/dns-check-dotnet/) - source in [`docs/`](docs/README.md).
 
 ## Features
 
@@ -67,9 +67,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). By participating, you agree to [CODE_OF_
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
 
 ## Resources
 
 - [DNS Check API documentation](https://www.dnscheck.co/api)
-- [Samples](samples/README.md) — MonitorConsole live checks and FileBasedProducts quick start
+- [Samples](samples/README.md) - MonitorConsole live checks and FileBasedProducts quick start
